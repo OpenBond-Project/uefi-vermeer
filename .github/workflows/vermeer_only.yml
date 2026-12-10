@@ -8,18 +8,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - name: Fetch submodules
-        run: 'git submodule update --init --recursive --depth 1'
-      - name: Setup environment
-        run: 'bash ./setup_env.sh -p apt'
-      - name: Python dependencies
-        run: 'python3 -m pip install --only-binary :all: -r pip-requirements.txt'
-      - name: Apply AsmMacroLib intent
-        run: 'sed -i "s/_ASM_FUNC(ASM_PFX(Name), .text. ## Name)/_ASM_FUNC(ASM_PFX(Name), .text)/" Mu_Basecore/MdePkg/Include/AArch64/AsmMacroLib.h; sed -i "s/_ASM_FUNC_ALIGN(ASM_PFX(Name), .text. ## Name, Align)/_ASM_FUNC_ALIGN(ASM_PFX(Name), .text, Align)/" Mu_Basecore/MdePkg/Include/AArch64/AsmMacroLib.h; echo done'
-      - name: Stub UniXNU package dir
-        run: 'mkdir -p "$GITHUB_WORKSPACE/../UniXNU/package" && ls -d "$GITHUB_WORKSPACE/../UniXNU/package"'
-      - name: Build vermeer UEFI
-        run: 'python3 build_uefi.py -d vermeer -r DEBUG'
+      - name: Build vermeer only
+        run: 'bash ./setup_env.sh -p apt && DEVICES=vermeer bash ./build_active_devices.sh -r DEBUG'
       - name: Upload
         uses: actions/upload-artifact@v7
         with:
