@@ -1,0 +1,23 @@
+name: Build UEFI for vermeer
+on:
+  workflow_dispatch:
+env:
+  CI_BUILD: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch submodules
+        run: git submodule update --init --recursive --depth 1
+      - name: Setup environment
+        run: bash ./setup_env.sh -p apt
+      - name: Python dependencies
+        run: python3 -m pip install --only-binary=:all: -r pip-requirements.txt
+      - name: Build vermeer UEFI
+        run: python3 build_uefi.py -d vermeer -r DEBUG
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: uefi-vermeer
+          path: ./Mu-vermeer*
