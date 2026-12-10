@@ -33,6 +33,7 @@ class CommonPlatform ():
     _unixnu_pkg = os.path.join(os.environ.get("UNIXNU_ROOT", os.path.join(WorkspaceRoot, "..", "UniXNU")), "package")
     PackagesPath = (
         _unixnu_pkg,
+        os.path.join(os.path.dirname(_unixnu_pkg), "drivers", "DarwinBoot"),
         "Platforms/Xiaomi",
         "Common/Mu",
         "Common/Mu_OEM_Sample",
