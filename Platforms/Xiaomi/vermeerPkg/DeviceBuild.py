@@ -29,8 +29,10 @@ class CommonPlatform ():
     TargetsSupported = ("DEBUG", "RELEASE")
     Scopes = ('vermeer', 'gcc_aarch64_linux', 'edk2-build')
     WorkspaceRoot = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-    PackagesPath = (
-        os.path.join(os.environ.get("UNIXNU_ROOT", os.path.join(WorkspaceRoot, "..", "UniXNU")), "package"),
+    # UniXNU package 属于 iOS 引导用的可选组件，本地/CI 没有它时不应让构建失败
+    _unixnu_pkg = os.path.join(os.environ.get("UNIXNU_ROOT", os.path.join(WorkspaceRoot, "..", "UniXNU")), "package")
+    PackagesPath = tuple(p for p in (
+        _unixnu_pkg,
         "Platforms/Xiaomi",
         "Common/Mu",
         "Common/Mu_OEM_Sample",
@@ -40,7 +42,7 @@ class CommonPlatform ():
         "Silicium-ACPI",
         "Silicium-ACPI/Platforms/Xiaomi",
         "Silicium-ACPI/Silicon/Qualcomm"
-    )
+    ) if os.path.isdir(p) or os.path.isdir(os.path.join(WorkspaceRoot, p)))
 
 # ####################################################################################### #
 #                         Configuration for Update & Setup                                #
