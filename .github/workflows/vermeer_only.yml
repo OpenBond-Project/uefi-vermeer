@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Fetch UniXNU package (required by vermeer.dsc)
-        run: 'git clone --depth 1 https://github.com/UniXNU/UniXNU "$GITHUB_WORKSPACE/../UniXNU" && ls "$GITHUB_WORKSPACE/../UniXNU/package"'
+        run: 'git clone --recursive --depth 1 https://github.com/UniXNU/UniXNU "$GITHUB_WORKSPACE/../UniXNU" && ls "$GITHUB_WORKSPACE/../UniXNU/package"'
       - name: Build vermeer only
         run: 'bash ./setup_env.sh -p apt && DEVICES=vermeer bash ./build_active_devices.sh -r DEBUG'
       - name: Upload
